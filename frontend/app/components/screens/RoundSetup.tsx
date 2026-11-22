@@ -22,6 +22,14 @@ const SETUP_TABS: FrameTab<SetupTab>[] = [
   { id: "tasks", label: "Tasks" },
 ];
 
+/** The navbar tabs; "Same groups" rounds after the first show Rooms but cannot open it. */
+function setupTabs(roomsLocked: boolean): FrameTab<SetupTab>[] {
+  if (!roomsLocked) return SETUP_TABS;
+  return SETUP_TABS.map((option) =>
+    option.id === "rooms" ? { ...option, disabled: true, hint: "Uses the previous round's groups" } : option,
+  );
+}
+
 type RoomPlan = ReturnType<typeof useRoomPlan>;
 type ReadyDraft = Extract<RoomPlan["state"], { kind: "ready" }>;
 
@@ -78,11 +86,7 @@ export default function RoundSetup({
     else setRemoving(room);
   }
   const round = draft.draft;
-  const tabs = roomsLocked
-    ? SETUP_TABS.map((option) =>
-        option.id === "rooms" ? { ...option, disabled: true, hint: "Uses the previous round's groups" } : option,
-      )
-    : SETUP_TABS;
+  const tabs = setupTabs(roomsLocked);
 
   /** Both tabs keep edits locally for a moment; nothing may be lost on the way out. */
   async function leave(go: () => void) {
@@ -152,7 +156,8 @@ export default function RoundSetup({
 
 /**
  * The same frame while a round's draft loads or after it failed, so moving
- * between rounds never swaps to a different screen.
+ * between rounds never swaps to a different screen. Nothing is loaded yet, so
+ * Next leaves without saving.
  */
 export function RoundSetupPending({
   heading,
@@ -160,8 +165,11 @@ export function RoundSetupPending({
   subtitle,
   message,
   failed,
+  roomsLocked,
+  nextLabel,
   onRetry,
   onBack,
+  onNext,
   onTabChange,
 }: {
   heading: string;
@@ -169,8 +177,11 @@ export function RoundSetupPending({
   tab: SetupTab;
   message: string;
   failed: boolean;
+  roomsLocked: boolean;
+  nextLabel: string;
   onRetry: () => void;
   onBack: () => void;
+  onNext: () => void;
   onTabChange: (tab: SetupTab) => void;
 }) {
   const bar = (
@@ -182,11 +193,14 @@ export function RoundSetupPending({
         <span className="bw-header-title">{heading}</span>
         <span className="bw-header-subtitle">{subtitle}</span>
       </div>
+      <Button size="sm" className="bw-setup-next" onClick={onNext}>
+        {nextLabel}
+      </Button>
     </>
   );
 
   return (
-    <PageFrame tone="planning" bar={bar} tabs={SETUP_TABS} activeTab={tab} onTabChange={onTabChange} tabsLabel="Round setup">
+    <PageFrame tone="planning" bar={bar} tabs={setupTabs(roomsLocked)} activeTab={tab} onTabChange={onTabChange} tabsLabel="Round setup">
       <div className="bw-setup-pending" role="status">
         {failed ? (
           <>

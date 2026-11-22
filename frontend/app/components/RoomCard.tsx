@@ -1,12 +1,18 @@
 "use client";
 
+import type { UIEvent } from "react";
+
 import { DRAFT_MEMBER_STATUS_LABEL, roleSuffix, type Participant } from "@/lib/participant-status";
+import { useScrollReveal } from "@/lib/use-scroll-reveal";
 import type { PlannedRoom } from "@/types/breakout";
 
 import PersonPill from "./PersonPill";
 import { Card, EditableName, StatusDot } from "./ui";
 
-/** Editable planned-room card. Members come only from draft assignment IDs. */
+/**
+ * Editable planned-room card. Members come only from draft assignment IDs.
+ * Every card is the same height; a longer list scrolls inside it.
+ */
 export default function RoomCard({
   room,
   participants,
@@ -32,8 +38,18 @@ export default function RoomCard({
   onUnassignParticipant: (participantUUID: string) => void;
   onKeepParticipantInMain: (participantUUID: string) => void;
 }) {
+  const scrollReveal = useScrollReveal();
+
+  // An open menu follows its row while the list scrolls.
+  function onListScroll(event: UIEvent<HTMLDivElement>) {
+    scrollReveal.onScroll();
+    for (const menu of event.currentTarget.querySelectorAll<HTMLDetailsElement>("details[open]")) {
+      placeOverCard(menu);
+    }
+  }
+
   return (
-    <Card className="bw-room-card">
+    <Card className="bw-room-card bw-room-card--setup">
       <div className="bw-room-card__header">
         <StatusDot color={room.dot} />
 
@@ -57,7 +73,7 @@ export default function RoomCard({
         </details>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+      <div className="bw-room-card__people" data-scrolling={scrollReveal["data-scrolling"]} onScroll={onListScroll}>
         {participants.map((participant) => {
           const isAvailable = currentRosterIds.has(participant.participantUUID);
           const status = rosterKnown
@@ -120,7 +136,7 @@ function MemberMenu({
   const otherRooms = rooms.filter((room) => room.id !== currentRoomId);
 
   return (
-    <details className="bw-member-menu" data-dismissible-menu>
+    <details className="bw-member-menu" data-dismissible-menu onToggle={(event) => placeOverCard(event.currentTarget)}>
       <summary
         className="bw-icon-button"
         aria-label={`Placement options for ${participant.displayName}`}
@@ -160,4 +176,20 @@ function MemberMenu({
       </div>
     </details>
   );
+}
+
+/**
+ * The popover is positioned against the card, not the row, so the scrolling list
+ * cannot cut it off. It sits under its ⋮ button, on open and as the list scrolls.
+ */
+function placeOverCard(menu: HTMLDetailsElement) {
+  const card = menu.closest(".bw-room-card");
+  const button = menu.querySelector("summary");
+  const popover = menu.querySelector<HTMLElement>(".bw-member-menu__popover");
+  if (!menu.open || !card || !button || !popover) return;
+  const cardBox = card.getBoundingClientRect();
+  const buttonBox = button.getBoundingClientRect();
+  // The card's border is 1px; absolute offsets start inside it.
+  popover.style.top = `${buttonBox.bottom - cardBox.top - 1}px`;
+  popover.style.right = `${cardBox.right - buttonBox.right - 1}px`;
 }

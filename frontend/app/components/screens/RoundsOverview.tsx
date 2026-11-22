@@ -238,6 +238,8 @@ export default function RoundsOverview({
   const [pendingRooms, setPendingRooms] = useState<number | null>(null);
   if (pendingRooms !== null && pendingRooms === savedRooms && applying === null) setPendingRooms(null);
   const roomCount = pendingRooms ?? savedRooms;
+  // Every-round settings are saved into the rounds, so with none there is nowhere to keep them.
+  const noRounds = workspace.rounds.length === 0;
   const placed = new Set(nextPlan?.rooms.flatMap((room) => room.participantUUIDs) ?? []);
   const unplaced = eligibleUUIDs.filter((uuid) => !placed.has(uuid)).length;
 
@@ -267,6 +269,11 @@ export default function RoundsOverview({
    * Saving every click would hold the counter for one save per round each time.
    */
   function askRooms(count: number) {
+    // Greyed out but still clickable, so the host learns why it does nothing.
+    if (noRounds) {
+      toast.info("Add a round before setting the rooms.", { id: "rooms-need-a-round" });
+      return;
+    }
     if (roomsTimer.current) clearTimeout(roomsTimer.current);
     if (count === savedRooms && !roomsSaving.current) {
       // Back where it started: nothing to save.
@@ -405,13 +412,16 @@ export default function RoundsOverview({
                 <div className="bw-every-round__row">
                   <span className="bw-every-round__text">
                     <span className="bw-every-round__title" id={`${hintId}-rooms`}>Rooms per round</span>
-                    <span className="bw-every-round__hint">{roomsHint(roomCount, eligibleUUIDs.length)}</span>
+                    <span className="bw-every-round__hint">
+                      {noRounds ? "Add a round first" : roomsHint(roomCount, eligibleUUIDs.length)}
+                    </span>
                   </span>
                   <div className="bw-count" role="group" aria-labelledby={`${hintId}-rooms`}>
                     <button
                       type="button"
                       aria-label="Fewer rooms"
-                      disabled={roomCount <= 1 || applying === "assign"}
+                      aria-disabled={noRounds || undefined}
+                      disabled={!noRounds && (roomCount <= 1 || applying === "assign")}
                       onClick={() => askRooms(roomCount - 1)}
                     >
                       −
@@ -420,7 +430,8 @@ export default function RoundsOverview({
                     <button
                       type="button"
                       aria-label="More rooms"
-                      disabled={roomCount >= MAX_ROOMS || applying === "assign"}
+                      aria-disabled={noRounds || undefined}
+                      disabled={!noRounds && (roomCount >= MAX_ROOMS || applying === "assign")}
                       onClick={() => askRooms(roomCount + 1)}
                     >
                       +
@@ -436,7 +447,7 @@ export default function RoundsOverview({
                     variant="ghost"
                     className="bw-every-round__action"
                     busy={applying === "assign"}
-                    disabled={eligibleUUIDs.length === 0}
+                    disabled={noRounds || eligibleUUIDs.length === 0}
                     onClick={() => void assignEveryRound()}
                   >
                     Assign evenly

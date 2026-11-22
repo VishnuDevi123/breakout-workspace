@@ -995,7 +995,9 @@ input[type="checkbox"] {
 
 /* WebKit repaints a custom scrollbar only when the element's own style changes. */
 .bw-library-list[data-scrolling],
-.bw-grow__field--fixed[data-scrolling] {
+.bw-grow__field--fixed[data-scrolling],
+.bw-room-card__people[data-scrolling],
+.bw-room-card--setup:hover .bw-room-card__people {
   --bw-scrollbar-repaint: 1;
 }
 
@@ -1884,6 +1886,27 @@ input[type="checkbox"] {
   min-height: 150px;
 }
 
+/* Round setup: every card is one height and its people scroll inside; the scrollbar
+   shows while the cursor is on the card or the list scrolls. The card is the
+   popover's positioning box, so the scrolling list never clips a row's menu. */
+.bw-room-card--setup {
+  position: relative;
+  /* Three people and half of a fourth, so a longer list shows there is more. */
+  height: 187px;
+}
+.bw-room-card__people {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Always scrollable, so rows are one width in every card; the scrollbar sits in
+     the card's right padding. No scrollbar-width, as on .bw-library-list. */
+  margin-right: -10px;
+  padding-right: 4px;
+  overflow-y: scroll;
+}
+
 .bw-room-card__header {
   min-height: 25px;
   display: flex;
@@ -1970,7 +1993,7 @@ input[type="checkbox"] {
   border-radius: var(--bw-radius-sm);
   background: transparent;
   color: var(--bw-red-deep);
-  font: 500 11px var(--bw-font-ui);
+  font: 400 var(--bw-fs-meta) var(--bw-font-ui);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -1991,7 +2014,7 @@ input[type="checkbox"] {
 }
 
 .bw-member-row {
-  position: relative;
+  flex: none;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -2003,7 +2026,7 @@ input[type="checkbox"] {
   border: 1px dashed var(--bw-red);
   background: #fffafa;
 }
-/* Wraps rather than cutting off, so the card grows to fit it. */
+/* Wraps rather than cutting off; the list scrolls to fit it. */
 .bw-member-status {
   flex: 1;
   min-width: 0;
@@ -2014,7 +2037,6 @@ input[type="checkbox"] {
 }
 
 .bw-member-menu {
-  position: relative;
   flex: none;
 }
 
@@ -2035,20 +2057,22 @@ input[type="checkbox"] {
   border-radius: var(--bw-radius-sm);
   background: var(--bw-surface);
   box-shadow: 0 5px 18px rgba(28, 28, 30, 0.12);
-  top: 25px;
+  /* Sized by its labels, not by the card it is positioned against. */
+  width: max-content;
   min-width: 140px;
   max-height: 220px;
   overflow-y: auto;
 }
 
 .bw-member-menu__popover button {
+  display: block;
   width: 100%;
   padding: 7px 8px;
   border: 0;
   border-radius: var(--bw-radius-sm);
   background: transparent;
   color: var(--bw-ink);
-  font: 500 11px var(--bw-font-ui);
+  font: 400 var(--bw-fs-meta) var(--bw-font-ui);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -2060,12 +2084,13 @@ input[type="checkbox"] {
   outline: none;
 }
 
+/* The same size and weight as the options under it; grey and capitals set it apart. */
 .bw-menu-label {
   display: block;
   padding: 5px 8px 3px;
   color: var(--bw-muted-3);
   font-size: var(--bw-fs-meta);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -2085,20 +2110,6 @@ input[type="checkbox"] {
 .bw-placement-select:disabled {
   cursor: not-allowed;
   opacity: 0.5;
-}
-
-.bw-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--bw-radius-pill);
-  background: var(--bw-surface-muted);
-  color: var(--bw-muted);
-  font-size: var(--bw-fs-meta);
-  font-weight: 600;
 }
 
 .bw-stepper {
@@ -3272,10 +3283,12 @@ input[type="checkbox"] {
   color: var(--bw-ink);
   cursor: pointer;
 }
-.bw-count button:hover:not(:disabled) {
+.bw-count button:hover:not(:disabled, [aria-disabled="true"]) {
   border-color: var(--bw-accent);
 }
-.bw-count button:disabled {
+/* aria-disabled: looks off but still takes the click, to say why (no rounds yet). */
+.bw-count button:disabled,
+.bw-count button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: default;
 }
@@ -4203,8 +4216,8 @@ button.bw-act-card__link:hover {
   display: grid;
   place-items: center;
   border-radius: var(--bw-radius-pill);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--bw-fs-label);
+  font-weight: 600;
 }
 .bw-answer .bw-avatar {
   width: 32px;
@@ -5044,20 +5057,24 @@ button.bw-act-card__link:hover {
 .bw-challenge-scroll::-webkit-scrollbar,
 .bw-expanding::-webkit-scrollbar,
 .bw-grow__field--fixed::-webkit-scrollbar,
-.bw-library-list::-webkit-scrollbar {
+.bw-library-list::-webkit-scrollbar,
+.bw-room-card__people::-webkit-scrollbar {
   width: 6px;
 }
 .bw-challenge-scroll::-webkit-scrollbar-thumb,
 .bw-expanding::-webkit-scrollbar-thumb,
 .bw-grow__field--fixed::-webkit-scrollbar-thumb,
-.bw-library-list::-webkit-scrollbar-thumb {
+.bw-library-list::-webkit-scrollbar-thumb,
+.bw-room-card__people::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: transparent;
 }
 .bw-challenge-scroll[data-scrolling]::-webkit-scrollbar-thumb,
 .bw-expanding[data-scrolling]::-webkit-scrollbar-thumb,
 .bw-grow__field--fixed[data-scrolling]::-webkit-scrollbar-thumb,
-.bw-library-list[data-scrolling]::-webkit-scrollbar-thumb {
+.bw-library-list[data-scrolling]::-webkit-scrollbar-thumb,
+.bw-room-card__people[data-scrolling]::-webkit-scrollbar-thumb,
+.bw-room-card--setup:hover .bw-room-card__people::-webkit-scrollbar-thumb {
   background: var(--bw-border-strong);
 }
 .bw-challenge-scroll--capped {
@@ -5916,7 +5933,7 @@ button.bw-challenge-option__mark {
   /* Colours are the person's own (PersonPill); the border cuts overlapping pills apart. */
   border: 2px solid var(--bw-kind-field);
   border-radius: var(--bw-radius-pill);
-  font-size: 10px;
+  font-size: var(--bw-fs-label);
   font-weight: 600;
   animation: bwRiseIn var(--bw-motion-fast) var(--bw-ease) both;
 }
@@ -6025,7 +6042,7 @@ button.bw-challenge-option__mark {
   justify-content: center;
   border-radius: var(--bw-radius-pill);
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--bw-fs-label);
   font-weight: 700;
 }
 .bw-tally__icon--right {

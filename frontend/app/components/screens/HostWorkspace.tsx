@@ -448,19 +448,18 @@ export default function HostWorkspace({
     return start(() => workspace.replaceWith(snapshot), "rounds");
   }
 
-  // The screen on show, for the slide between screens. The Rooms and Tasks tabs of a
-  // round are one screen; their content fades instead.
-  const selectedId = workspace.selectedRound?.roundId ?? null;
+  // The screen on show, for the slide between screens. Round setup is one screen for
+  // every round and both tabs: its frame stays put and only the page fades, since
+  // sliding the frame would blink its dark navbar.
   const screen: { key: string; rank: ScreenRank } =
     currentView === "landing" || workspace.state.kind === "missing"
       ? { key: "landing", rank: [0, 0] }
       : currentView === "live" && liveRoundId
         ? { key: "live", rank: [3, 0] }
-        : currentView === "rounds" || !selectedId
+        : currentView === "rounds" || !workspace.selectedRound
           ? { key: "rounds", rank: [1, 0] }
-          : { key: `round:${selectedId}`, rank: [2, rounds.findIndex((round) => round.roundId === selectedId)] };
-  // Ranks are [depth, round position]: going deeper (home, workflow, a round, live),
-  // or to a later round, slides forward.
+          : { key: "round", rank: [2, 0] };
+  // Ranks are [depth, place]: going deeper (home, workflow, a round, live) slides forward.
   const asScreen = useScreenSlide(screen);
 
   // On first open, wait for the live stream too: it decides between landing and
@@ -700,6 +699,8 @@ function RoundEditor({
   // "Same groups": later rounds get their rooms at launch, so only Tasks is set up here.
   const roomsLocked = workspace.sameRoomsEveryRound && workspace.samePeopleEveryRound && position > 1;
   const shownTab: SetupTab = roomsLocked ? "tasks" : tab;
+  const nextLabel = nextRound ? "Next round ›" : "Done";
+  const goNext = () => (nextRound ? onSelectRound(nextRound.roundId) : onBack());
 
   if (plan.state.kind !== "ready" || !settled) {
     const failed = plan.state.kind === "load-error";
@@ -709,6 +710,8 @@ function RoundEditor({
         subtitle={subtitle}
         tab={shownTab}
         failed={failed}
+        roomsLocked={roomsLocked}
+        nextLabel={nextLabel}
         message={
           plan.state.kind === "load-error"
             ? plan.state.message
@@ -718,6 +721,7 @@ function RoundEditor({
         }
         onRetry={plan.retryLoad}
         onBack={onBack}
+        onNext={goNext}
         onTabChange={onTabChange}
       />
     );
@@ -735,11 +739,11 @@ function RoundEditor({
       tasks={tasks}
       roster={rosterFrom(live.liveState)}
       rosterKnown={live.liveState !== null}
-      nextLabel={nextRound ? "Next round ›" : "Done"}
+      nextLabel={nextLabel}
       onTabChange={onTabChange}
       onRename={onRename}
       onBack={onBack}
-      onNext={() => (nextRound ? onSelectRound(nextRound.roundId) : onBack())}
+      onNext={goNext}
     />
   );
 }
