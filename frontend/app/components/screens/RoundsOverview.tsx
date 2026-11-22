@@ -330,7 +330,9 @@ export default function RoundsOverview({
 
       <div className="bw-body bw-workflow" data-layout={roundLayout.width}>
         <main className="bw-main">
-          <p className="bw-round-list__hint">Click a round to edit its rooms and tasks</p>
+          <p className="bw-round-list__hint">
+            {noRounds ? "Add a round to start the workflow" : "Click a round to edit its rooms and tasks"}
+          </p>
           <RoundPages
             className="bw-round-list"
             layout={roundLayout}
