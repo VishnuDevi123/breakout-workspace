@@ -140,6 +140,20 @@ export function useWorkspace(parentUUID: string) {
     return past;
   }
 
+  /** Start fresh: deletes a workflow that never started, keeping nothing; the meeting then has none. */
+  async function discardWorkflow(): Promise<void> {
+    await apiResult<null>(
+      await apiFetch("/api/workspace/discard", {
+        method: "POST",
+        headers: JSON_HEADERS,
+        body: JSON.stringify({ parentUUID, expectedRevision: revision.current }),
+      }),
+    );
+    revision.current = 0;
+    setState({ kind: "missing" });
+    setSelectedRoundId(null);
+  }
+
   /** Appends a round; the new one is last. Returns the workspace so a caller can find it. */
   async function addRound(options: { durationSec?: number } = {}): Promise<Workspace> {
     const workspace = await apiResult<Workspace>(
@@ -218,6 +232,7 @@ export function useWorkspace(parentUUID: string) {
     createEmpty,
     replaceWith,
     endWorkflow,
+    discardWorkflow,
     addRound,
     deleteRound,
     updateRound,

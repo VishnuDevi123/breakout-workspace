@@ -344,7 +344,7 @@ export interface SavedTemplate extends WorkflowSnapshot {
   sourcePastWorkflowId?: string;
 }
 
-/** POST /api/workspace/end. The frontend closes any open round first. */
+/** POST /api/workspace/end (the frontend closes any open round first) and /discard (a workflow that never started). */
 export interface EndWorkflowRequest {
   parentUUID: string;
   expectedRevision: number;

@@ -6,6 +6,7 @@ import { getPastWorkflows } from "../store/templates.ts";
 import {
   addRound,
   deleteRound,
+  discardWorkflow,
   endWorkflow,
   getWorkspace,
   replaceWorkflow,
@@ -58,6 +59,13 @@ router.delete("/rounds/:roundId", hostOnly, async (req, res) => {
 router.post("/end", hostOnly, async (req, res) => {
   const past = await endWorkflow(res.locals.caller.meetingUUID, req.body);
   const body: ApiResponse<PastWorkflow[]> = { success: true, data: past };
+  res.json(body);
+});
+
+// POST /api/workspace/discard   body: EndWorkflowRequest. Deletes a workflow that never started.
+router.post("/discard", hostOnly, async (req, res) => {
+  await discardWorkflow(res.locals.caller.meetingUUID, req.body);
+  const body: ApiResponse<null> = { success: true, data: null };
   res.json(body);
 });
 

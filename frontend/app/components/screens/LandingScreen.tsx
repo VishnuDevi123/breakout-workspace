@@ -25,6 +25,7 @@ export default function LandingScreen({
   busy,
   onReturnToLive,
   onEndWorkflow,
+  onStartFresh,
   onBuildRounds,
   onStartRoundOne,
   onUse,
@@ -42,6 +43,8 @@ export default function LandingScreen({
   onReturnToLive: () => void;
   /** Closes an open round first. Reports its own errors. */
   onEndWorkflow: () => Promise<void>;
+  /** Deletes the draft for good. Reports its own errors. */
+  onStartFresh: () => Promise<void>;
   /** Opens the workflow page, creating an empty workflow first when there is none. */
   onBuildRounds: () => void;
   onStartRoundOne: () => void;
@@ -49,6 +52,7 @@ export default function LandingScreen({
   onUse: (snapshot: WorkflowSnapshot) => Promise<void>;
 }) {
   const [confirmingEnd, setConfirmingEnd] = useState(false);
+  const [confirmingFresh, setConfirmingFresh] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const ai = useAiBuilder();
 
@@ -111,16 +115,25 @@ export default function LandingScreen({
                 <div className="bw-landing-divider">or build it yourself</div>
 
                 {workflow ? (
-                  <button type="button" className="bw-draft-card bw-card-interactive" disabled={busy} onClick={onBuildRounds}>
+                  // Like a round card: the text opens the draft across the whole card; Start fresh sits above it.
+                  <div className="bw-draft-card bw-card-interactive">
                     <span className="bw-draft-card__icon" aria-hidden="true">✎</span>
-                    <span className="bw-draft-card__text">
+                    <button type="button" className="bw-draft-card__text bw-card-open" disabled={busy} onClick={onBuildRounds}>
                       <span className="bw-draft-card__label">Continue draft</span>
                       <span className="bw-draft-card__title">
                         {workflow.title} · {workflow.roundCount} {workflow.roundCount === 1 ? "round" : "rounds"}
                       </span>
-                    </span>
-                    <span className="bw-draft-card__chevron" aria-hidden="true">›</span>
-                  </button>
+                    </button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="bw-button--danger-text bw-draft-card__fresh"
+                      disabled={busy}
+                      onClick={() => setConfirmingFresh(true)}
+                    >
+                      Start fresh
+                    </Button>
+                  </div>
                 ) : (
                   <div className="bw-landing-builds">
                     <Button variant="secondary" size="lg" busy={busy} onClick={onBuildRounds}>
@@ -150,6 +163,16 @@ export default function LandingScreen({
           onNewChat={ai.reset}
           onUse={onUse}
           onClose={() => setChatOpen(false)}
+        />
+      ) : null}
+
+      {confirmingFresh ? (
+        <ConfirmModal
+          title="Start fresh?"
+          message="All info stored for this draft is deleted: its rounds, rooms, tasks and activities. This can't be undone."
+          confirmLabel="Delete draft"
+          onConfirm={onStartFresh}
+          onClose={() => setConfirmingFresh(false)}
         />
       ) : null}
 

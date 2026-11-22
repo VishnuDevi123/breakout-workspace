@@ -440,6 +440,15 @@ export default function HostWorkspace({
     });
   }
 
+  /** Start fresh on the landing page: the draft is deleted and the landing offers a new start. */
+  async function startFresh() {
+    await reportFailure("Could not delete the draft.", async () => {
+      await workspace.discardWorkflow();
+      setView("landing");
+      toast.success("Draft deleted.");
+    });
+  }
+
   const workspaceTitle = "Sample Workflow";
 
   async function start(create: () => Promise<void>, next: HostView) {
@@ -570,6 +579,7 @@ export default function HostWorkspace({
         busy={starting}
         onReturnToLive={() => setView("live")}
         onEndWorkflow={endWorkflow}
+        onStartFresh={startFresh}
         onStartRoundOne={startRoundOne}
         onBuildRounds={buildRounds}
         onUse={startFrom}

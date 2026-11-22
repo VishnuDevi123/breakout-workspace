@@ -210,6 +210,21 @@ export async function endWorkflow(parentUUID: string, input: unknown): Promise<P
   return addPastWorkflow(parentUUID, snapshot);
 }
 
+/**
+ * Delete a workflow that never started, with its rounds' plans and tasks. Nothing is kept:
+ * a draft that never ran has no answers and would only fill Past workflows.
+ */
+export async function discardWorkflow(parentUUID: string, input: unknown): Promise<void> {
+  if (!isRecord(input)) throw new HttpError("The request body must be an object.", 400);
+  const stored = await workspaceFor(parentUUID);
+  if (stored.rounds.some((round) => round.status === "launched" || round.status === "closed")) {
+    throw new HttpError("This workflow has started. End it instead.", 409);
+  }
+  // Only at the revision the host saw, so a workflow changed since then is not deleted.
+  await deleteItem(parentUUID, "workspace", input.expectedRevision);
+  await deleteItems(parentUUID, "round#");
+}
+
 /** One restored round's rooms (no people) and its task, checked but not saved. A round with neither stays bare. */
 function restoredRound(parentUUID: string, round: RoundMeta, position: number, snapshot: unknown) {
   const source = isRecord(snapshot) ? snapshot : {};

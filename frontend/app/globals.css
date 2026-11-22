@@ -1476,8 +1476,9 @@ input[type="checkbox"] {
   width: 100%;
 }
 
-/* Continue draft: the whole row is one button. */
+/* Continue draft: its text is a button stretched over the whole card (bw-card-open). */
 .bw-draft-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1486,15 +1487,17 @@ input[type="checkbox"] {
   border: 1px solid var(--bw-border);
   border-radius: var(--bw-radius-md);
   background: var(--bw-surface);
-  font: inherit;
-  text-align: left;
   color: var(--bw-ink);
-  cursor: pointer;
 }
 
-.bw-draft-card:disabled {
+.bw-draft-card:has(.bw-card-open:disabled) {
   opacity: 0.5;
-  cursor: not-allowed;
+}
+
+/* Above the card's stretched button, so it takes its own clicks, as Remove does on a round card. */
+.bw-draft-card__fresh {
+  position: relative;
+  z-index: 1;
 }
 
 .bw-draft-card__icon {
@@ -1528,11 +1531,6 @@ input[type="checkbox"] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.bw-draft-card__chevron {
-  font-size: var(--bw-fs-header);
-  color: var(--bw-muted);
 }
 
 .bw-landing-card {
