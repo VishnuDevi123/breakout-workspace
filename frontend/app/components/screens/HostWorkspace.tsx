@@ -354,10 +354,7 @@ export default function HostWorkspace({
     const targets = current.sameRoomsEveryRound
       ? current.rounds.slice(index).filter(notRun)
       : [current.rounds[index]].filter(notRun);
-    // The host and co-hosts are never placed in a room.
-    const attendees = (live.liveState?.participants ?? [])
-      .filter((p) => p.location !== "left" && p.role === "attendee")
-      .map((p) => p.participantUUID);
+    const attendees = attendeesHere();
 
     let saved = false;
     await reportFailure("Could not change the rooms.", async () => {
@@ -378,6 +375,13 @@ export default function HostWorkspace({
     });
     reloadPlans();
     return saved;
+  }
+
+  /** Everyone Zoom lists in the meeting who can be placed; the host and co-hosts never are. */
+  function attendeesHere(): string[] {
+    return (live.liveState?.participants ?? [])
+      .filter((p) => p.location !== "left" && p.role === "attendee")
+      .map((p) => p.participantUUID);
   }
 
   /** Runs a live-page action and turns a failure into a toast; the caller's spinner then stops. */
@@ -405,6 +409,23 @@ export default function HostWorkspace({
       }
       toast.success(`${label} added.`);
     });
+    reloadPlans();
+  }
+
+  /**
+   * "+ Add round" on the workflow page. "New groups" keeps the same rooms every round,
+   * so the new round copies the last planned rooms and deals everyone here into them.
+   * "Same groups" copies at launch and "Each round" starts empty, so both add a bare round.
+   */
+  async function addPlannedRound() {
+    const saved = await workspace.addRound();
+    const added = saved.rounds.at(-1);
+    if (!added || !saved.sameRoomsEveryRound || saved.samePeopleEveryRound) return;
+    const source = saved.rounds.map((round) => plans[round.roundId]).findLast((plan) => (plan?.rooms.length ?? 0) > 0);
+    if (!source) return;
+    const target = { parentUUID: meetingUUID, roundId: added.roundId, title: roundLabel(saved, added.roundId) };
+    const rooms = copyRooms(source, target, { withPeople: false });
+    await saveRoundPlan(meetingUUID, shuffleEvenly(rooms, attendeesHere()), 0);
     reloadPlans();
   }
 
@@ -602,7 +623,7 @@ export default function HostWorkspace({
         role={role}
         onLaunched={showLaunched}
         onHome={() => setView("landing")}
-        onAddRound={async () => void (await workspace.addRound())}
+        onAddRound={addPlannedRound}
         onDeleteRound={workspace.deleteRound}
         onUpdateRound={workspace.updateRound}
         onUpdateWorkspace={workspace.updateWorkspace}
