@@ -654,6 +654,8 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Its own ink, so the dark live bar's white text never turns the B white. */
+  color: var(--bw-ink);
   font-size: var(--bw-fs-meta);
   font-weight: 700;
 }
@@ -664,7 +666,6 @@ input[type="checkbox"] {
   font: inherit;
   font-size: var(--bw-fs-meta);
   font-weight: 700;
-  color: inherit;
   cursor: pointer;
 }
 
