@@ -627,6 +627,84 @@ input[type="checkbox"] {
   min-height: 0;
 }
 
+/* Unsupported screen: one centred card that says why the app cannot run here. */
+.bw-unsupported {
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.bw-unsupported__card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bw-unsupported__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--bw-fs-meta);
+  font-weight: 500;
+  color: var(--bw-muted);
+}
+
+.bw-unsupported__title {
+  margin: 4px 0 0;
+  font-size: var(--bw-fs-header);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bw-ink-title);
+}
+
+.bw-unsupported__lead,
+.bw-unsupported__hint {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--bw-muted);
+}
+
+.bw-unsupported__hint {
+  font-size: var(--bw-fs-meta);
+}
+
+.bw-unsupported__steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+  /* Tailwind's reset removes list markers. */
+  list-style: disc;
+}
+
+ol.bw-unsupported__steps {
+  list-style: decimal;
+}
+
+.bw-unsupported__details {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bw-border-faint);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--bw-fs-meta);
+}
+
+.bw-unsupported__code {
+  color: var(--bw-red-deep);
+}
+
+.bw-unsupported__message {
+  line-height: 1.45;
+  color: var(--bw-muted);
+  overflow-wrap: anywhere;
+}
+
 /* Every top bar (landing, workflow page, round setup, live, participant) shares one height, padding and gap. */
 .bw-header {
   min-height: var(--bw-bar-h);

@@ -69,7 +69,7 @@ function GateScreen() {
       );
 
     case "unsupported":
-      return <UnsupportedScreen error={sdkError} />;
+      return <UnsupportedScreen error={sdkError} role={role} />;
 
     case "checking":
     default:

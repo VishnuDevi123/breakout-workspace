@@ -1,60 +1,70 @@
 import type { SdkErrorInfo } from "@/lib/zoom-sdk";
+import type { ZoomRole } from "@/types/breakout";
 
-import { Pill, SectionLabel } from "../ui";
+import { BrandMark, SectionLabel } from "../ui";
 
 /**
- * Fourth gate state: the client cannot drive breakout rooms.
+ * Fourth gate state: the app cannot run here.
  *
- * This is a different failure from not being a host, and the two must not share
- * a screen. The raw SDK error code is printed verbatim, because that code is
- * the only part a host can hand to an admin or search in Zoom's documentation.
- * It is never rewritten into friendlier wording.
+ * Two failures land on this screen. With no role, the SDK never connected,
+ * usually because the page was opened in a web browser instead of Zoom. With
+ * a role, this user is a host whose client refused the breakout capabilities.
+ * The raw SDK error code is printed verbatim at the bottom, because that code
+ * is the only part a host can hand to an admin or search in Zoom's documentation.
  */
-export default function UnsupportedScreen({ error }: { error: SdkErrorInfo | null }) {
+export default function UnsupportedScreen({
+  error,
+  role,
+}: {
+  error: SdkErrorInfo | null;
+  role: ZoomRole | null;
+}) {
+  const outsideZoom = role === null;
+
   return (
-    <div
-      className="bw-shell"
-      style={{ alignItems: "center", justifyContent: "center", display: "flex" }}
-    >
-      <div
-        className="bw-card bw-card--lg"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 9,
-          maxWidth: 380,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-          <SectionLabel>Cannot start</SectionLabel>
-          <Pill tone="red">SDK error</Pill>
+    <div className="bw-shell bw-unsupported">
+      <div className="bw-card bw-card--lg bw-unsupported__card">
+        <div className="bw-unsupported__brand">
+          <BrandMark />
+          <span>Breakout Workspace</span>
         </div>
 
-        <span className="bw-header-title">
-          This Zoom client cannot manage breakout rooms
-        </span>
+        {outsideZoom ? (
+          <>
+            <h1 className="bw-unsupported__title">Open Breakout Workspace inside Zoom</h1>
+            <p className="bw-unsupported__lead">
+              This app runs inside a Zoom meeting, so it does not work when the link is
+              opened in a web browser.
+            </p>
+            <ol className="bw-unsupported__steps">
+              <li>Start or join a meeting in the Zoom app.</li>
+              <li>Click Apps in the meeting toolbar.</li>
+              <li>Open Breakout Workspace.</li>
+            </ol>
+            <p className="bw-unsupported__hint">
+              Already in Zoom? Update Zoom to the latest version and open the app again.
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="bw-unsupported__title">This Zoom client cannot manage breakout rooms</h1>
+            <p className="bw-unsupported__lead">
+              Zoom did not give the app access to breakout rooms. This usually means:
+            </p>
+            <ul className="bw-unsupported__steps">
+              <li>Zoom is out of date. Update it to the latest version.</li>
+              <li>
+                Breakout rooms are turned off. Turn them on in your Zoom web settings, or
+                ask your account admin.
+              </li>
+            </ul>
+          </>
+        )}
 
-        <span style={{ fontSize: "var(--bw-fs-meta)", lineHeight: 1.5, color: "var(--bw-muted-2)" }}>
-          Common causes are a Zoom client that is too old, or an account where
-          the administrator turned breakout rooms off.
-        </span>
-
-        <div
-          className="bw-card bw-card--sunken"
-          style={{ display: "flex", flexDirection: "column", gap: 4 }}
-        >
-          <span className="bw-mono" style={{ fontSize: "var(--bw-fs-meta)", color: "var(--bw-red-deep)" }}>
-            {error?.code ?? "UNKNOWN_ERROR"}
-          </span>
-
-          <span
-            style={{
-              fontSize: "var(--bw-fs-meta)",
-              lineHeight: 1.45,
-              color: "var(--bw-muted-2)",
-              overflowWrap: "anywhere",
-            }}
-          >
+        <div className="bw-unsupported__details">
+          <SectionLabel>Error details</SectionLabel>
+          <span className="bw-mono bw-unsupported__code">{error?.code ?? "UNKNOWN_ERROR"}</span>
+          <span className="bw-unsupported__message">
             {error?.message ?? "The SDK returned no message."}
           </span>
         </div>

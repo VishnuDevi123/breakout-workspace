@@ -119,7 +119,8 @@ export function useHostGate(): HostGateValue & { recheckRole: () => void } {
       if (!aliveRef.current) return;
 
       if (capabilityError) {
-        setValue({ ...INITIAL, state: "unsupported", sdkError: capabilityError });
+        // The role stays, so the screen knows Zoom connected and only breakouts were refused.
+        setValue({ ...INITIAL, state: "unsupported", role, sdkError: capabilityError });
         return;
       }
 
