@@ -16,9 +16,11 @@ export default function PrivacyPage() {
       </PageTitle>
       <article className="info-doc lp-rise">
         <p>
-          Hi, I&apos;m {DEVELOPER}, and I built {APP_NAME}. You&apos;re trusting
-          it with your meeting, so here is exactly what it keeps, why, and how
-          to make it go away. No fine print.
+          This privacy policy explains how {DEVELOPER} (&quot;I&quot; or
+          &quot;me&quot;), the developer of {APP_NAME}, collects, uses, shares,
+          keeps and deletes information when you use the app. I am responsible
+          for that information, and you can reach me at{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
 
         <div className="info-summary">
@@ -146,6 +148,23 @@ export default function PrivacyPage() {
           don&apos;t type personal details into AI prompts.
         </p>
 
+        <h2>Why the app uses it</h2>
+        <p>
+          The app uses this information only to provide the service you or your
+          host asked for: running breakout rooms, showing each room its work,
+          and keeping a host&apos;s saved templates. It is never used for
+          advertising, profiling or training AI models.
+        </p>
+
+        <h2>Who it is shared with</h2>
+        <p>
+          Your information is shared only with the service providers below,
+          which run the app on my behalf, and with the people in your meeting as
+          part of how the app works (for example, the host sees who is in each
+          room). I may also disclose information if the law requires it. I never
+          sell or rent your information.
+        </p>
+
         <h2>Where it all lives</h2>
         <ul>
           <li>
@@ -179,11 +198,18 @@ export default function PrivacyPage() {
           stored data.
         </p>
 
-        <h2>Your data, your call</h2>
+        <h2>Your rights and how to use them</h2>
         <p>
-          You can see, fix or delete your data, or tell me to stop using it.
-          Here&apos;s how:
+          Depending on where you live, you have the right to:
         </p>
+        <ul>
+          <li>access the information the app holds about you;</li>
+          <li>correct it if it is wrong;</li>
+          <li>have it deleted;</li>
+          <li>restrict or object to how it is used;</li>
+          <li>receive a copy of it in a common format.</li>
+        </ul>
+        <p>Here&apos;s how to use them:</p>
         <ul>
           <li>
             <strong>Delete everything tied to you:</strong> remove the app at{" "}
@@ -219,9 +245,9 @@ export default function PrivacyPage() {
 
         <h2>Kids</h2>
         <p>
-          The app isn&apos;t meant for anyone under 16, and Zoom doesn&apos;t
-          let people under 16 add Marketplace apps. I don&apos;t knowingly
-          collect their data.
+          The app isn&apos;t meant for anyone under 16, and I don&apos;t
+          knowingly collect information from them. If you believe a child has
+          used the app, email me and I&apos;ll delete their information.
         </p>
 
         <h2>If this policy changes</h2>
@@ -231,7 +257,7 @@ export default function PrivacyPage() {
           Marketplace page.
         </p>
 
-        <h2>Questions?</h2>
+        <h2>Contact</h2>
         <p>
           I&apos;m happy to explain anything here. Write to me at{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.

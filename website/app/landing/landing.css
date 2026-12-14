@@ -465,78 +465,140 @@
   font-size: var(--bw-fs-label);
 }
 
+.lp-mock__app {
+  position: relative;
+}
+
+/* The app's landing bar at this width: logo, title, and who is in the meeting at the right. */
 .lp-mock__bar {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 12px 16px;
+  gap: 12px;
+  min-height: 66px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--bw-border);
 }
 
 .lp-mock__mark {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--bw-radius-sm);
   background: var(--bw-amber);
   font-size: var(--bw-fs-meta);
   font-weight: 700;
 }
 
-.lp-mock__titles {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
 .lp-mock__title {
+  min-width: 0;
+  overflow: hidden;
   font-size: var(--bw-fs-header);
   font-weight: 600;
-}
-
-.lp-mock__subtitle,
-.lp-mock__row-meta {
-  overflow: hidden;
-  color: var(--bw-muted);
-  font-size: var(--bw-fs-meta);
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.lp-mock__presence {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--bw-border);
+  border-radius: var(--bw-radius-pill);
+  color: var(--bw-muted);
+  font-size: var(--bw-fs-meta);
+  line-height: 1.5;
+}
+
+.lp-mock__presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bw-green, #2e9d4f);
 }
 
 .lp-mock__body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 36px 44px 20px;
+  gap: 14px;
+  /* The bottom padding keeps the About button below the library, as in the app. */
+  padding: 32px 44px 52px;
+}
+
+.lp-mock__hosting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid var(--bw-border);
+  border-radius: var(--bw-radius-pill);
+  background: var(--bw-surface-sunken);
+  color: var(--bw-muted);
+  font-size: var(--bw-fs-body);
+}
+
+.lp-mock__hosting-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bw-dot-2);
+  color: #fff;
+  font-size: var(--bw-fs-label);
+  font-weight: 700;
+}
+
+.lp-mock__hosting-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lp-mock__hosting-text strong {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+.lp-mock__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
 .lp-mock__heading {
   font-size: var(--bw-fs-main-heading);
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .lp-mock__lead {
-  margin-top: 6px;
   color: var(--bw-muted);
-  font-size: var(--bw-fs-body);
+  font-size: var(--bw-fs-subheading);
   text-align: center;
 }
 
+/* The app's AI box: a gradient ring round one field, chips and the prompts left today. */
 .lp-mock__ai {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   width: 100%;
-  margin-top: 22px;
   padding: 18px;
   border: 2px solid transparent;
-  border-radius: 16px;
+  border-radius: var(--bw-radius-lg);
   background:
     linear-gradient(var(--bw-surface-sunken), var(--bw-surface-sunken)) padding-box,
-    var(--lp-gradient) border-box;
-  box-shadow: 0 10px 28px rgb(59 130 246 / 0.14);
+    linear-gradient(90deg, #38bdf8, var(--bw-accent), #a3e635) border-box;
+  box-shadow: var(--bw-shadow-2);
 }
 
 .lp-mock__prompt {
@@ -545,7 +607,7 @@
   gap: 10px;
   padding: 6px 6px 6px 14px;
   border: 1px solid var(--bw-border);
-  border-radius: 12px;
+  border-radius: var(--bw-radius-md);
   background: var(--bw-surface);
 }
 
@@ -578,18 +640,27 @@
   }
 }
 
+.lp-mock__placeholder {
+  color: var(--bw-muted-4);
+}
+
+/* Disabled until there is text, as in the app. */
 .lp-mock__generate {
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bw-accent) 45%, white);
-  color: var(--bw-surface);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: var(--bw-radius-pill);
+  background: var(--bw-accent);
+  color: #fff;
   font-size: var(--bw-fs-button);
   font-weight: 600;
-  transition: background 300ms ease;
+  opacity: 0.45;
+  transition: opacity 300ms ease;
 }
 
 .lp-mock__generate--ready {
-  background: var(--bw-accent);
+  opacity: 1;
 }
 
 .lp-mock__chips {
@@ -597,15 +668,23 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+  margin-top: 12px;
 }
 
 .lp-mock__chip {
-  padding: 5px 13px;
+  padding: 4px 12px;
   border: 1px solid var(--bw-border);
-  border-radius: 999px;
+  border-radius: var(--bw-radius-pill);
   background: var(--bw-surface);
   color: var(--bw-accent-deep);
-  font-size: var(--bw-fs-button-sm);
+  font-size: var(--bw-fs-meta);
+}
+
+.lp-mock__usage {
+  margin-top: 10px;
+  color: var(--bw-muted);
+  font-size: var(--bw-fs-meta);
+  text-align: center;
 }
 
 .lp-mock__or {
@@ -613,7 +692,6 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  margin-top: 18px;
   color: var(--bw-muted);
   font-size: var(--bw-fs-meta);
 }
@@ -631,56 +709,99 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   width: 100%;
-  margin-top: 12px;
 }
 
 .lp-mock__build {
-  padding: 11px;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 8px 20px;
   border: 1px solid var(--bw-border);
-  border-radius: 999px;
+  border-radius: var(--bw-radius-pill);
   font-size: var(--bw-fs-button);
   font-weight: 600;
-  text-align: center;
+}
+
+/* The library: one box holding the tabs and the template cards, two to a row. */
+.lp-mock__library {
+  width: 100%;
+  margin-top: 8px;
+  padding: 4px 12px 12px;
+  border: 1px solid var(--bw-border);
+  border-radius: var(--bw-radius-lg);
 }
 
 .lp-mock__tabs {
   display: flex;
-  width: 100%;
-  margin-top: 20px;
+  gap: 4px;
   border-bottom: 1px solid var(--bw-border);
 }
 
 .lp-mock__tab {
-  padding: 8px 14px;
+  margin-bottom: -1px;
+  padding: 10px 14px;
+  border-bottom: 2px solid transparent;
   color: var(--bw-muted);
   font-size: var(--bw-fs-body);
 }
 
 .lp-mock__tab--active {
-  border-bottom: 2px solid var(--bw-accent);
+  border-bottom-color: var(--bw-accent);
   color: var(--bw-ink);
   font-weight: 600;
 }
 
-.lp-mock__row {
+.lp-mock__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.lp-mock__tile {
   display: flex;
-  align-items: center;
-  width: 100%;
-  padding: 12px 6px;
-  border-bottom: 1px solid var(--bw-border-faint);
-}
-
-.lp-mock__row-name {
-  font-size: var(--bw-fs-section);
-  font-weight: 500;
-}
-
-.lp-mock__use {
-  padding: 6px 16px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px;
   border: 1px solid var(--bw-border);
-  border-radius: 999px;
-  font-size: var(--bw-fs-button-sm);
+  border-radius: var(--bw-radius-md);
+  background: var(--bw-surface-sunken);
+}
+
+.lp-mock__tile-name {
+  font-size: var(--bw-fs-section);
   font-weight: 600;
+}
+
+.lp-mock__tile-meta {
+  color: var(--bw-muted);
+  font-size: var(--bw-fs-meta);
+}
+
+/* The app's About button, in the bottom right corner below the library. */
+.lp-mock__about {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--bw-border);
+  border-radius: 50%;
+  background: var(--bw-surface);
+  color: var(--bw-accent);
+  box-shadow: var(--bw-shadow-2);
+}
+
+.lp-mock__about svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 /* ── Ghost cards: faded app moments drifting around the mock ───────────── */
@@ -821,7 +942,7 @@
 
   .lp-mock__lead,
   .lp-mock__chips,
-  .lp-mock__subtitle {
+  .lp-mock__about {
     display: none;
   }
 

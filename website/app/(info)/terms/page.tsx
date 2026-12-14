@@ -17,9 +17,10 @@ export default function TermsPage() {
       </PageTitle>
       <article className="info-doc lp-rise">
         <p>
-          {APP_NAME} is a free Zoom App I ({DEVELOPER}) built to make breakout sessions easier to run. These terms are the
-          ground rules for using it. By adding or using the app, you agree to them. If something here doesn&apos;t sit
-          right with you, please don&apos;t use the app, and feel free to tell me why.
+          {APP_NAME} is a free Zoom App I built to make breakout sessions easier to run. These terms are a binding
+          agreement between you and me, {DEVELOPER} (&quot;I&quot; or &quot;me&quot;), the developer of {APP_NAME}.
+          By adding or using the app, you agree to them. If something here doesn&apos;t sit right with you, please
+          don&apos;t use the app, and feel free to tell me why.
         </p>
 
         <div className="info-summary">
@@ -58,6 +59,17 @@ export default function TermsPage() {
           delete them is in the <Link href="/privacy">privacy policy</Link>.
         </p>
 
+        <h2>Your responsibilities</h2>
+        <ul>
+          <li>You are responsible for what you and the people in your meetings add to the app.</li>
+          <li>Only add content you have the right to share.</li>
+          <li>
+            If you host a meeting, let participants know you are using the app, and follow any consent rules that apply
+            to your meetings.
+          </li>
+          <li>Keep your Zoom account secure. Activity from your account is treated as yours.</li>
+        </ul>
+
         <h2>Please don&apos;t</h2>
         <ul>
           <li>use the app to break the law, or to harass, threaten or harm anyone;</li>
@@ -65,7 +77,10 @@ export default function TermsPage() {
           <li>try to get at data that isn&apos;t yours, or probe, overload or attack the app;</li>
           <li>put personal or sensitive information into the AI builder.</li>
         </ul>
-        <p>If someone does, I may limit or block their access to keep the app safe for everyone else.</p>
+        <p>
+          If someone does, or otherwise breaks these terms, I may suspend or end their access to the app, with or
+          without notice, to keep it safe for everyone else.
+        </p>
 
         <h2>About the AI builder</h2>
         <p>

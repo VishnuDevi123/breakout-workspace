@@ -10,6 +10,8 @@ const PROMPTS = [
 ];
 const TYPE_MS = 45;
 const HOLD_MS = 2600;
+/** How long the empty box shows its placeholder before typing starts. */
+const EMPTY_MS = 1200;
 
 type Typed = { prompt: number; chars: number };
 
@@ -19,7 +21,7 @@ function nextTyped(shown: Typed, still: boolean): { next: Typed; delay: number }
   if (shown.chars < full.length) {
     return still
       ? { next: { prompt: shown.prompt, chars: full.length }, delay: 0 }
-      : { next: { prompt: shown.prompt, chars: shown.chars + 1 }, delay: TYPE_MS };
+      : { next: { prompt: shown.prompt, chars: shown.chars + 1 }, delay: shown.chars === 0 ? EMPTY_MS : TYPE_MS };
   }
   if (still) return null;
   return { next: { prompt: (shown.prompt + 1) % PROMPTS.length, chars: 0 }, delay: HOLD_MS };
@@ -57,20 +59,31 @@ export default function AppMock() {
       <div className="lp-mock__app" aria-hidden="true">
         <div className="lp-mock__bar">
           <span className="lp-mock__mark">B</span>
-          <span className="lp-mock__titles">
-            <span className="lp-mock__title">Breakout Workspace</span>
-            <span className="lp-mock__subtitle">Hosting Jordan Lee&apos;s Zoom Meeting · 14 people</span>
+          <span className="lp-mock__title">Breakout Workspace</span>
+          <span className="lp-mock__presence">
+            <span className="lp-mock__presence-dot" />
+            14 people
           </span>
         </div>
         <div className="lp-mock__body">
-          <span className="lp-mock__heading">What&apos;s your session today?</span>
-          <span className="lp-mock__lead">Describe it and AI builds the rounds, rooms, tasks and activities.</span>
+          <span className="lp-mock__hosting">
+            <span className="lp-mock__hosting-mark">Z</span>
+            <span className="lp-mock__hosting-text">
+              Hosting <strong>Jordan Lee&apos;s Zoom Meeting</strong>
+            </span>
+          </span>
+          <span className="lp-mock__hero">
+            <span className="lp-mock__heading">What&apos;s your session today?</span>
+            <span className="lp-mock__lead">Describe it and AI builds the rounds, rooms, tasks and activities.</span>
+          </span>
           <div className="lp-mock__ai">
             <div className="lp-mock__prompt">
               <span className="lp-mock__spark">✦</span>
+              {/* Empty, the caret sits before the placeholder, as in a real input. */}
               <span className="lp-mock__typed">
                 {prompt}
                 <span className="lp-mock__caret" />
+                {prompt ? null : <span className="lp-mock__placeholder">e.g. 45-min team retro</span>}
               </span>
               <span className={`lp-mock__generate${prompt ? " lp-mock__generate--ready" : ""}`}>Generate</span>
             </div>
@@ -79,33 +92,41 @@ export default function AppMock() {
               <span className="lp-mock__chip">Workshop, 3 activities</span>
               <span className="lp-mock__chip">New-hire icebreaker</span>
             </div>
+            <span className="lp-mock__usage">20 of 20 AI prompts left today</span>
           </div>
           <span className="lp-mock__or">or build it yourself</span>
           <div className="lp-mock__builds">
             <span className="lp-mock__build">Build a workflow</span>
             <span className="lp-mock__build">Start with one round</span>
           </div>
-          <div className="lp-mock__tabs">
-            <span className="lp-mock__tab lp-mock__tab--active">Templates</span>
-            <span className="lp-mock__tab">Saved · 1</span>
-            <span className="lp-mock__tab">Past</span>
+          <div className="lp-mock__library">
+            <div className="lp-mock__tabs">
+              <span className="lp-mock__tab lp-mock__tab--active">Templates</span>
+              <span className="lp-mock__tab">Saved · 1</span>
+              <span className="lp-mock__tab">Past</span>
+            </div>
+            <div className="lp-mock__tiles">
+              <TemplateTile name="Rotating intros" meta="3 rounds · 13:00" />
+              <TemplateTile name="Speed mentoring" meta="4 rounds · 14:30" />
+            </div>
           </div>
-          <TemplateRow name="Rotating intros" meta="3 rounds · 13:00" />
-          <TemplateRow name="Speed mentoring" meta="4 rounds · 14:30" />
         </div>
+        <span className="lp-mock__about">
+          <svg viewBox="0 0 16 16">
+            <path d="M5.75 5.75a2.25 2.25 0 1 1 3.4 1.95c-.7.42-1.15.95-1.15 1.75v.55" fill="none" />
+            <circle cx="8" cy="12.6" r="1.05" stroke="none" />
+          </svg>
+        </span>
       </div>
     </div>
   );
 }
 
-function TemplateRow({ name, meta }: { name: string; meta: string }) {
+function TemplateTile({ name, meta }: { name: string; meta: string }) {
   return (
-    <div className="lp-mock__row">
-      <span className="lp-mock__titles">
-        <span className="lp-mock__row-name">{name}</span>
-        <span className="lp-mock__row-meta">{meta}</span>
-      </span>
-      <span className="lp-mock__use">Use</span>
-    </div>
+    <span className="lp-mock__tile">
+      <span className="lp-mock__tile-name">{name}</span>
+      <span className="lp-mock__tile-meta">{meta}</span>
+    </span>
   );
 }

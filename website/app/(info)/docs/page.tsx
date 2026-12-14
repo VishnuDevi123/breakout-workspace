@@ -19,7 +19,7 @@ export default function DocsPage() {
         <p>
           {APP_NAME} turns breakout rooms into a plan everyone can follow. The host sets up rounds with tasks and
           activities, the app opens Zoom&apos;s rooms with the right people in them, and every room sees exactly what to
-          work on. This guide gets you from zero to your first session in a few minutes.
+          work on. This guide provides you with everything you need to get started.
         </p>
 
         <h2>What you&apos;ll need</h2>
@@ -44,7 +44,37 @@ export default function DocsPage() {
             added it yet are asked to add it the first time they open it.
           </li>
         </ol>
-        <p>On a school or work account, your Zoom admin may need to approve the app first.</p>
+        <p>
+          On a school or work account, your Zoom admin may need to approve the app first. If the app doesn&apos;t show up
+          or won&apos;t open, see <a href="#troubleshooting">Troubleshooting</a> below.
+        </p>
+
+        <h2>What you can do with it</h2>
+        <ul>
+          <li>
+            <strong>AI builder:</strong> describe a session in a sentence and get a full draft of rounds, rooms, tasks and
+            activities. Useful when you&apos;re short on time before a class or workshop. Each host gets 20 prompts a day.
+          </li>
+          <li>
+            <strong>Rounds:</strong> split a session into timed rounds, each with its own number of rooms and grouping.
+            Use it for a warm-up, a main task and a wrap-up in one meeting.
+          </li>
+          <li>
+            <strong>Room tasks:</strong> give every room a task, steps and a checklist, so groups start working right away
+            instead of asking what to do.
+          </li>
+          <li>
+            <strong>Activities:</strong> written prompts, a shared idea board, polls and quizzes inside each room. Use them
+            to collect answers, brainstorm, or check understanding.
+          </li>
+          <li>
+            <strong>Live view:</strong> see who is in each room, how far along each room is, and when a room needs more
+            time or is done.
+          </li>
+          <li>
+            <strong>Templates:</strong> save a session you liked and run it again in a later meeting.
+          </li>
+        </ul>
 
         <h2>Run a session as the host</h2>
         <ol>
@@ -108,16 +138,37 @@ export default function DocsPage() {
           <li>Find {APP_NAME} and click Remove.</li>
         </ol>
         <p>
+          After you remove it, the app no longer appears under Apps in your meetings, and Zoom stops sending it any
+          events about your meetings. If you remove it during a meeting, breakout rooms that are already open stay open;
+          close them with Zoom&apos;s own Breakout Rooms controls. Adding it again later starts fresh.
+        </p>
+        <p>
           When you remove it, your saved templates and AI prompt count are deleted right away. Everything from your
           meetings is already gone, because it&apos;s deleted when each meeting ends. If your admin added the app for your
           whole organization, they&apos;re the one who can remove it. The <Link href="/privacy">privacy policy</Link> has
           the full details.
         </p>
 
-        <h2>Stuck?</h2>
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <ul>
+          <li>
+            <strong>The app won&apos;t open, or says to open it inside Zoom:</strong> open it from Apps in the meeting
+            toolbar of the Zoom desktop app, not from a web browser, and update Zoom to the latest version.
+          </li>
+          <li>
+            <strong>The host sees &quot;cannot manage breakout rooms&quot;:</strong> turn breakout rooms on in your Zoom
+            settings, or ask your Zoom admin to.
+          </li>
+          <li>
+            <strong>Rounds won&apos;t launch:</strong> only the meeting host can launch rounds.
+          </li>
+          <li>
+            <strong>Someone can&apos;t see their room:</strong> they need to join it with Zoom&apos;s Breakout Rooms
+            button. People who joined late show up under Not yet placed on the host&apos;s Rooms tab.
+          </li>
+        </ul>
         <p>
-          The <Link href="/support">support page</Link> has quick fixes for common problems, and a way to reach me
-          directly.
+          More fixes are on the <Link href="/support">support page</Link>, along with how to reach me directly.
         </p>
       </article>
     </>

@@ -6,9 +6,6 @@ import AppMock from "./AppMock";
 export default function Hero() {
   return (
     <section id="home" className="lp-section lp-hero" tabIndex={-1} aria-labelledby="lp-hero-title">
-      <p className="lp-hero__eyebrow lp-rise">
-        <span className="lp-hero__eyebrow-dot" aria-hidden="true" />A Zoom App prototype
-      </p>
       <h1 id="lp-hero-title" className="lp-hero__title lp-rise">
         Breakout rooms that <em className="lp-accent">know the plan.</em>
       </h1>

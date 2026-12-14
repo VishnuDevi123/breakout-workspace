@@ -27,7 +27,8 @@ export default function SupportPage() {
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </p>
           <p>
-            I read every message myself and reply within 2 business days. It helps if you tell me what you were trying to
+            Support hours are Monday to Friday, 9 AM to 5 PM Arizona time (MST). I read every message myself, and you
+            get a first reply within 2 business days. It helps if you tell me what you were trying to
             do, whether you were the host or a participant, your Zoom version (in Zoom, click your picture, then Check for
             updates), and add a screenshot if you can. Please never send passwords or meeting passcodes.
           </p>
