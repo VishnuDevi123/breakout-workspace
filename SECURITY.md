@@ -12,7 +12,7 @@ It is built from the `main` branch, and fixes are deployed there.
 Please report security issues privately, not in a public issue.
 
 - **GitHub:** use [Report a vulnerability](https://github.com/VishnuDevi123/breakout-workspace/security/advisories/new) on this repository.
-- **Website:** contact details are on the [support page](https://breakout-workspace.vercel.app/support).
+- **Website:** contact details are on the [support page](https://breakout.vishnudevireddy.com/support).
 
 Please include:
 
@@ -37,8 +37,8 @@ Please keep it private too, until the fix is out or 90 days have passed, whichev
 In scope:
 
 - the Breakout Workspace Zoom App;
-- the backend API at `breakout-workspace.onrender.com`;
-- the website at `breakout-workspace.vercel.app`.
+- the backend API at `breakout-api.vishnudevireddy.com`;
+- the website at `breakout.vishnudevireddy.com`.
 
 Out of scope:
 

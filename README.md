@@ -4,8 +4,8 @@ A Zoom App for planning and running breakout rooms.
 The host plans rounds (or has AI draft them), gives every room a task, checklist and activities, launches the rounds from inside the meeting, and follows every room live.
 Participants see their room's task and activities in the app panel.
 
-Try it without Zoom in the interactive demo on the [project website](https://breakout-workspace.vercel.app/demo).
-The website also has the [guide](https://breakout-workspace.vercel.app/docs), [support](https://breakout-workspace.vercel.app/support), [privacy policy](https://breakout-workspace.vercel.app/privacy) and [terms](https://breakout-workspace.vercel.app/terms).
+Try it without Zoom in the interactive demo on the [project website](https://breakout.vishnudevireddy.com/demo).
+The website also has the [guide](https://breakout.vishnudevireddy.com/docs), [support](https://breakout.vishnudevireddy.com/support), [privacy policy](https://breakout.vishnudevireddy.com/privacy) and [terms](https://breakout.vishnudevireddy.com/terms).
 
 ## What's in this repo
 
